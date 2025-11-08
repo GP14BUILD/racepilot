@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RacePilot - Smart Sailing Performance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a4d8c 0%, #1a75d2 100%);
+            padding: 20px;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .flyer {
+                box-shadow: none;
+            }
+        }
+
+        .flyer {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d5aa7 0%, #1e88e5 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        /* ✅ LOGO FIX */
+        .logo {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .logo img {
+            max-width: 160px;
+            height: auto;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 20px;
+            opacity: 0.95;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .content {
+            padding: 30px 35px;
+        }
+
+        .hero-statement {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #1e88e5;
+        }
+
+        .hero-statement p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #0d47a1;
+            font-weight: 500;
+        }
+
+        .new-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+            margin-left: 10px;
+            text-transform: uppercase;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+
+        .section h2 {
+            color: #0d5aa7;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 28px;
+        }
+
+        .tier-box {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            page-break-inside: avoid;
+        }
+
+        .tier-box:hover {
+            border-color: #1e88e5;
+            box-shadow: 0 4px 12px rgba(30, 136, 229, 0.2);
+        }
+
+        .tier-box.highlight {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-color: #ff9800;
+        }
+
+        .tier-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .tier-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0d47a1;
+        }
+
+        .tier-price {
+            font-size: 16px;
+            color: #1e88e5;
+            font-weight: 600;
+        }
+
+        .tier-features {
+            font-size: 15px;
+            color: #424242;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .check {
+            color: #2e7d32;
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .perfect-for {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 30px;
+        }
+
+        .perfect-for h3 {
+            color: #e65100;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .perfect-for-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .perfect-for-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            color: #424242;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #0d5aa7 0%, #1e88e5 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+            margin: -35px -35px 0 -35px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta-text {
+            font-size: 18px;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #0d5aa7;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flyer">
+        <div class="header">
+
+            <!-- ✅ FIXED LOGO -->
+            <div class="logo">
+                <img src="racepilot-logo.png" alt="RacePilot Logo">
+            </div>
+
+            <h1>RacePilot</h1>
+            <div class="tagline">Complete Coaching System with Bluetooth Wind Sensors</div>
+            <div class="subtitle">Each dinghy gets a Bluetooth wind sensor. Every sailor gets professional-grade performance data.</div>
+        </div>
+
+        <div class="content">
+
+            <div class="hero-statement">
+                <p>RacePilot is a complete coaching system where each dinghy mounts a Bluetooth wind sensor on the mast. Combined with AI-powered analytics on every sailor's phone, it delivers real-time wind data and performance insights that transform how squads train and race.</p>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">💡</span> How RacePilot Works</h2>
+
+                <div class="tier-box">
+                    <div class="tier-header">
+                        <div class="tier-title">1. Bluetooth Sensor on Each Mast</div>
+                        <div class="tier-price">Included in System</div>
+                    </div>
+                    <div class="tier-features">
+                        <strong>Every dinghy gets real wind data:</strong> Small Bluetooth wind sensor clips to mast • Broadcasts apparent wind speed & direction to sailor's phone • RacePilot automatically calculates true wind from boat speed and heading • No wiring, no batteries to wire in • Quick mount/dismount for rotating boats • Works with any dinghy class
+                        <br><br>
+                        <em>Compatible sensors: Calypso Ultrasonic, Vaavud, WeatherFlow WINDmeter</em>
+                    </div>
+                </div>
+
+                <div class="tier-box">
+                    <div class="tier-header">
+                        <div class="tier-title">2. RacePilot App on Every Sailor's Phone</div>
+                        <div class="tier-price">Automatic Connection</div>
+                    </div>
+                    <div class="tier-features">
+                        <strong>Sailors just press "Start Session":</strong> App automatically connects to their boat's wind sensor • GPS tracks their sailing • AI analyzes every tack, VMG angle, wind shift, speed change • Real-time performance feedback on the water • Post-session detailed analytics
+                        <br><br>
+                        <em>Compatible with iPhone and major Android brands</em>
+                    </div>
+                </div>
+
+                <div class="tier-box highlight">
+                    <div class="tier-header">
+                        <div class="tier-title">
+                            📍 One-Tap Course Setup
+                            <span class="new-badge">NEW</span>
+                        </div>
+                        <div class="tier-price">Revolutionary Feature</div>
+                    </div>
+                    <div class="tier-features">
+                        <strong>Set up race courses in minutes – just sail to each mark:</strong> Open Course Setup tab • Sail to committee boat position → tap "Committee Boat" • Sail to pin → tap "Pin End" • Sail to windward mark → tap "Windward Mark" • Continue for all marks • Tap "Save Course" • Done!
+                        <br><br>
+                        RacePilot records GPS coordinates automatically. No measuring, no guessing. Your course appears instantly on the coach dashboard with all marks color-coded and labeled. Perfect for changing venues or setting temporary courses.
+                    </div>
+                </div>
+
+                <div class="tier-box">
+                    <div class="tier-header">
+                        <div class="tier-title">3. Coach Dashboard & Fleet Analytics</div>
+                        <div class="tier-price">Real-Time + Post-Session</div>
+                    </div>
+                    <div class="tier-features">
+                        <strong>Complete fleet visibility:</strong> Real-time fleet analytics when all sailors are sending data • Live tracking of all sailors on one screen • Compare who's sailing in phase with shifts • Side-by-side tack performance analysis • See which sailors are optimizing VMG • Post-session deep-dive for entire squad • Export data for team reviews
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🗺️</span> Tactical Visualizations <span class="new-badge">NEW</span></h2>
+                <div class="tier-box">
+                    <div class="tier-features">
+                        <strong>Professional race analysis tools built into the dashboard:</strong>
+                        <br><br>
+
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 6px; margin-top: 10px; border-left: 4px solid #1e88e5;">
+                            <strong style="color: #0d5aa7;">🎯 Race Marks Overlay</strong><br>
+                            All course marks appear on the map with custom icons, colors, and sequence numbers. Committee boat, pin, windward, leeward, offset marks – all clearly labeled and interactive. Tap any mark to see details.
+                        </div>
+
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 6px; margin-top: 10px; border-left: 4px solid #1e88e5;">
+                            <strong style="color: #0d5aa7;">💨 Wind Visualization</strong><br>
+                            Animated wind arrows show direction and speed across the course. Color-coded by Beaufort scale (green = light, yellow = fresh, orange = strong, red = gale). See exactly what conditions sailors faced at different parts of the course.
+                        </div>
+
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 6px; margin-top: 10px; border-left: 4px solid #1e88e5;">
+                            <strong style="color: #0d5aa7;">📐 Laylines Display</strong><br>
+                            Port and starboard laylines projected from current position to windward marks. Toggle on/off to teach optimal upwind tactics. Green = port tack, red = starboard tack. Shows sailors exactly when to tack.
+                        </div>
+
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 6px; margin-top: 10px; border-left: 4px solid #1e88e5;">
+                            <strong style="color: #0d5aa7;">📊 Start Line Bias</strong><br>
+                            Automatic calculation of start line bias in degrees. System analyzes wind direction vs line heading and tells you which end is favored and by how much. No compass bearings or mental math required.
+                        </div>
+
+                        <br>
+                        <strong>Toggle all overlays on/off during session replay.</strong> Perfect for coaching: show laylines when teaching upwind, show wind visualization when discussing shifts, show race marks when reviewing tactical decisions.
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🧠</span> What RacePilot Tells You</h2>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Who tacked better and why</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Wind shifts and trends</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Start line bias calculation</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Which lane was faster</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>VMG optimization insights</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Acceleration out of maneuvers</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Where you lost boat lengths</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Personalized coaching tips</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Layline projection accuracy</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Mark rounding analysis</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Wind pattern recognition</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>Fleet position heatmaps</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">⚡</span> Setup Takes Minutes</span></h2>
+                <div class="tier-features" style="margin-top: 15px; font-size: 16px;">
+                    <strong>One-time setup per boat:</strong> Clip sensor to mast → Pair with sailor's phone → Done
+                    <br><br>
+                    <strong>Every session after:</strong> Turn on sensor → Open app → Tap Start Session → Go sailing
+                    <br><br>
+                    <strong>Setting up a course:</strong> Open Course Setup → Sail to each mark → Tap the mark button → Save
+                    <br><br>
+                    No wiring. No drilling. No permanent installation. Sensors can move between boats or stay with squad boats. RacePilot handles all the data automatically.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🤖</span> How the AI Works</h2>
+
+                <div class="tier-features" style="margin-top: 15px; font-size: 15px; line-height: 1.7;">
+                    <strong>RacePilot's AI doesn't just record numbers – it understands sailing.</strong>
+                    <br><br>
+
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 12px;">
+                        <strong style="color: #0d5aa7;">⚡ Automatic Tack Detection</strong><br>
+                        Spots every tack, gybe, and maneuver automatically. Measures speed loss, time in irons, and acceleration curve.
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 10px;">
+                        <strong style="color: #0d5aa7;">📈 Personal VMG Learning</strong><br>
+                        Learns your optimal VMG angles over time – not generic class data. After a few sessions, knows that your Laser sails best at 42° in 12 knots based on your history.
+                    </div>
+
+                    <div style="background:#f8f9fa;padding:15px;border-radius:6px;margin-top:10px;">
+                        <strong style="color:#0d5aa7;">🎯 Performance Anomaly Detection</strong><br>
+                        Flags when you're unexpectedly slow and explains why. "Lap 2: you were 0.3 knots slower than average. Cause: excessive tacking in shifty conditions."
+                    </div>
+
+                    <div style="background:#f8f9fa;padding:15px;border-radius:6px;margin-top:10px;">
+                        <strong style="color:#0d5aa7;">🏆 2-Boat Comparative Analysis</strong><br>
+                        Matches maneuvers between boats. Instead of "Boat A won," you get "Boat A gained 15 seconds through better tacks (2.5s each), but Boat B had faster straight-line speed."
+                    </div>
+
+                    <div style="background:#f8f9fa;padding:15px;border-radius:6px;margin-top:10px;">
+                        <strong style="color:#0d5aa7;">💬 Contextual Coaching</strong><br>
+                        Provides early contextual insights based on your patterns, improving the more you sail: "You lose 4.2 seconds per tack. Try rolling less – your fastest tacks are the smooth ones."
+                    </div>
+
+                    <div style="background:#f8f9fa;padding:15px;border-radius:6px;margin-top:10px;">
+                        <strong style="color:#0d5aa7;">🌊 Wind Shift Analysis</strong><br>
+                        Tracks persistent and oscillating shifts throughout the session. Identifies patterns and shows which sailors sailed the shifts best. "Wind oscillated ±8° with 12-minute cycles. Sailor B tacked in phase 78% of the time."
+                    </div>
+
+                    <br>
+                    <em style="color:#666;">The AI turns raw GPS and wind data into actionable stories about your sailing – delivering advanced performance insights normally found only on high-end race systems.</em>
+                </div>
+            </div>
+
+            <div class="perfect-for">
+                <h3>Perfect For</h3>
+                <div class="perfect-for-grid">
+                    <div class="perfect-for-item">🏆 Sailing clubs & squads</div>
+                    <div class="perfect-for-item">👨‍🏫 Professional coaches</div>
+                    <div class="perfect-for-item">🥇 Youth development programs</div>
+                    <div class="perfect-for-item">🎓 University sailing teams</div>
+                    <div class="perfect-for-item">⛵ One-design class training</div>
+                    <div class="perfect-for-item">👨‍👩‍👧 Parents tracking squad progress</div>
+                    <div class="perfect-for-item">🏅 Regional training centers</div>
+                    <div class="perfect-for-item">🌊 Race committee officials</div>
+                </div>
+            </div>
+
+        </div> <!-- END CONTENT -->
+
+        <div class="cta-section">
+            <h2>Ready to Transform Your Squad's Training?</h2>
+            <div class="cta-text">Get in touch to discuss fleet pricing and see RacePilot in action.</div>
+
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Request Demo</a>
+                <a href="#" class="btn btn-secondary">Fleet Pricing</a>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">1 sensor</span>
+                    <span class="stat-label">Per dinghy</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">Minutes</span>
+                    <span class="stat-label">Setup time</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">Any dinghy</span>
+                    <span class="stat-label">Works with</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">One-tap</span>
+                    <span class="stat-label">Course creation</span>
+                </div>
+            </div>
+
+        </div> <!-- END CTA SECTION -->
+
+    </div> <!-- END FLYER -->
+</body>
+</html>
